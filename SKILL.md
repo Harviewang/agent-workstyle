@@ -40,10 +40,24 @@ description: 接手或推进项目工作时，用清楚的业务沟通、完整�
 
 ## 按可用能力安排角色
 
-先读取 [开发流程](references/workflow.md) 确定检查底线。原生安装的完整包另见 [七种组合与档位](references/routing.md)、[故障切换](references/failover.md)、[客户端入口](references/clients.md)。Codex 可选持久配置模式只复制核心流程与记录；其余参考在来源仓库读取，缺失时如实标注，不能凭空宣称已加载。
+先读取 [开发流程](references/workflow.md) 确定检查底线。原生安装的完整包另见 [七种组合与档位](references/routing.md)、[故障切换](references/failover.md)、[客户端入口](references/clients.md)。Codex 可选持久配置模式包含下列通用流程、模板、基线与检查工具，以及调度、客户端参考和档案示例；安装完整性不等于客户端已加载或检查已执行。
 
 个人档案约定放在 `~/.config/agent-workstyle/profile.toml`，格式见仓库的 `profiles/example.toml`。
 
 **首次使用、找不到档案时**：不依赖档案的步骤照常做；凡是要按厂商或档位分工的操作，先用一句话问用户这台电脑可用哪几家（Claude / Codex / Gemini）、各家希望怎样对应档位（只问分工必需的信息，不问账号、密钥或付费细节；不知道可跳过，记“未知”），等回答后再做。按回答生成档案草稿给用户看，用户明确确认后才写入上述本机路径；未确认或不想配置时不创建任何档案文件，按实际探测到的 CLI 决定可用厂商；探测只记录“某家可用/不可用/未知”，不保留、不转述原始探测输出（其中可能含账号信息）。
 
 **档案是个人数据**：只保存在本机用户目录（在任何仓库之外，Git 不会跟踪）；只在需要分工时读取，读取时不在终端、工具返回或回复里回显原文，不复制到别处。不得写入仓库、项目文件、日志、工作记录、报告、提交信息，也不得出现在命令行参数、环境变量、工具调用参数、派发给其他会话或模型的提示词、错误或诊断输出里，不发给任何外部服务；用户的回答和档案草稿同样适用；需要时只说“厂商 + 档位”，不附档案原文。提交或外发前用 `git diff --cached` 等方式查看实际待提交或待发送的内容，确认不含档案内容。命令存在不代表鉴权或额度可用；档位未知就记未知，不猜型号或余额。档案是调度参考，本包不自动路由或执行切换。
+
+
+## 通用流程与复用资料索引
+
+通用正文以本仓库为唯一维护来源；使用环境通过链接或薄入口引用，不维护第二份。个人分工与私有资源留在本机补充，不写进公开资料。
+
+- [workflow.md](references/workflow.md)：流程、需求对齐、任务书、授权、浏览器与交付边界。
+- [checks.md](references/checks.md)：快速 / L0 / L1 / L2、升级条件、台账、抽查、冒烟与独立性。
+- [validation.md](references/validation.md)：分层验证、真实测试预算、审查修复收敛与止损。
+- [records.md](references/records.md)：看板、单元、全部要求、决定与证据。
+- [project-setup.md](references/project-setup.md)、[rule-evolution.md](references/rule-evolution.md)：建项目与规则放置。
+- `templates/project/`、`templates/dev-flow/`、`templates/blueprint/`：项目骨架、六份交付模板、两份需求蓝图模板。
+- [工程基线](guidance/engineering-baseline.md)、[资源库用法](library/README.md)：设计实现底线与可选资源，不附具体令牌。
+- `tools/flow-check/`：只读检查器、快速检查与原有隔离测试；项目根和资源库根由参数/环境变量选择，详见 project-setup.md。

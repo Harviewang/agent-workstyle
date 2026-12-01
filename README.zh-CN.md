@@ -72,7 +72,7 @@ python3 scripts/setup.py uninstall --apply
 - Codex：用官方 skill-installer 安装 `https://github.com/Harviewang/agent-workstyle`，参数 `--repo Harviewang/agent-workstyle --path . --name agent-workstyle`，新会话使用 `$agent-workstyle`，保留已有配置。
 - Gemini：先查本机帮助，再运行 `gemini skills install https://github.com/Harviewang/agent-workstyle --consent`，新会话检查技能发现。使用 agy 时克隆到 `~/.gemini/config/skills/agent-workstyle/` 或项目 `.agents/skills/agent-workstyle/`；部分账号层级无法使用 Gemini CLI 时改用 agy。
 
-各家独立新会话和只读检查方式见 [clients.md](references/clients.md)。原生安装保留完整 references 与 profiles；本文持久模式沿用原工具的核心文件清单，仅复制开发流程、记录约定等核心文件，新增调度/切换/客户端参考及档案示例从来源仓库读取，不宣称已复制完整包。核心流程自身包含独立性底线。
+各家独立新会话和只读检查方式见 [clients.md](references/clients.md)。原生安装保留完整 references 与 profiles；本文持久模式包含通用流程、模板、工程基线、资源库用法、检查器，以及调度/切换/客户端参考和档案示例；不会安装任何私有资源。核心流程自身包含独立性底线。
 
 ## 从旧名迁移：两种模式分开
 
@@ -86,3 +86,14 @@ python3 scripts/setup.py uninstall --apply
 个人厂商/能力档位映射放 `~/.config/agent-workstyle/profile.toml`，格式见 [profiles/example.toml](profiles/example.toml)；真实型号、订阅、用户名、本机绝对路径、聊天与工作记录不入库。无档案时按探测到的 CLI 决定可用厂商，鉴权和额度未知就标未知。本包不新增自动探测或路由功能。
 
 真实加载需在临时目录原生安装后开新会话，由独立测试者对照 routing.md 判定。只能显式读 SKILL.md 时标“非原生加载”，只算部分验证，原生加载待完成，不能宣称三家均已验证。
+
+
+## 通用流程、模板与检查器
+
+本仓库统一维护 [开发流程](references/workflow.md)、[检查分级与快速通道](references/checks.md)、[分层验证与止损](references/validation.md)、[记录约定](references/records.md)、[建项目](references/project-setup.md) 和 [规则演进](references/rule-evolution.md)。
+
+`templates/` 提供项目骨架、六份开发交付模板、两份需求蓝图模板；另有 [工程基线](guidance/engineering-baseline.md)、[资源库用法](library/README.md) 和 `tools/flow-check/`。使用环境以链接或薄入口引用通用正文，个人分工与组织资源自行私有维护；本包不含具体令牌。
+
+在项目根运行 `python3 <包目录>/tools/flow-check/flow_check.py --quick`；完整交付检查去掉 `--quick`。项目父目录与资源库根可用 `--projects-root` / `--library` 或 `FLOW_CHECK_PROJECTS_ROOT` / `AGENTS_LIBRARY` 指定，默认值见 project-setup.md。检查器仅做静态提示，不是自动门禁。
+
+开发验收运行 `python3 -m pytest -q tests/` 和 `python3 -m pytest -q tools/flow-check/`（需已有 pytest）。发布前更新 PUBLIC_FILES.json 与 SHA256SUMS；禁止暂存时用 `python3 scripts/check_public.py --extra-terms <仓库外私有词表>` 检查工作区清单，`--index` 仍只检查真实暂存内容。

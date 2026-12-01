@@ -2,6 +2,7 @@ import importlib.util
 import json
 import os
 from pathlib import Path
+import re
 import stat
 import subprocess
 import sys
@@ -42,6 +43,34 @@ class PortableTests(unittest.TestCase):
         setup.uninstall(self.home, True)
         self.assertFalse((self.home / 'config.toml').exists())
         self.assertFalse((self.home / 'skills' / setup.NAME).exists())
+
+    def test_installed_workflow_has_all_linked_references_and_runtime_tools(self):
+        setup.install(self.home, True)
+        skill = self.home / 'skills' / setup.NAME
+        for name in ('SKILL.md', *[p for p in setup.PAYLOAD if p.startswith('references/')]):
+            document = skill / name
+            for target in re.findall(r'\]\(([^)]+)\)', document.read_text(encoding='utf-8')):
+                if '://' not in target and not target.startswith('#'):
+                    self.assertTrue((document.parent / target.split('#')[0]).is_file(), (name, target))
+        for name in ('templates/dev-flow/任务书.md', 'templates/dev-flow/快速改动台账.md',
+                     'templates/blueprint/产品蓝图-固定结构.md',
+                     'guidance/engineering-baseline.md', 'library/README.md'):
+            self.assertTrue((skill / name).is_file(), name)
+        environment = dict(os.environ, PYTHONDONTWRITEBYTECODE='1')
+        result = subprocess.run([sys.executable, '-B', str(skill / 'tools/flow-check/flow_check.py'),
+                                 str(Path(self.temp.name)), '--quick', '--projects-root',
+                                 str(Path(self.temp.name) / 'projects')],
+                                env=environment, capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(result.stdout, '')
+
+    def test_uninstall_keeps_user_file_in_new_nested_template_directory(self):
+        setup.install(self.home, True)
+        extra = self.home / 'skills' / setup.NAME / 'templates/dev-flow/my-note.md'
+        extra.write_text('keep')
+        setup.uninstall(self.home, True)
+        self.assertEqual(extra.read_text(), 'keep')
+        self.assertFalse((extra.parent / '任务书.md').exists())
 
     def test_existing_crlf_config_restored_byte_for_byte(self):
         original = '# 保留\r\nmodel = "existing"\r\ndeveloper_instructions = "我的原要求" # keep\r\n[features]\r\nmulti_agent = true\r\n'.encode()

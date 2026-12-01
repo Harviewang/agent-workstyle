@@ -53,7 +53,7 @@ def validate_names(names):
         raise ValueError('公开清单为空或包含重复路径')
     for name in names:
         path = PurePosixPath(name)
-        if (not re.fullmatch(r'[A-Za-z0-9_.\-/]+', name) or path.is_absolute()
+        if (not re.fullmatch(r'[\w.\-/]+', name) or path.is_absolute()
                 or '..' in path.parts or any(part in PRIVATE_PARTS for part in path.parts)):
             raise ValueError('公开清单含不允许的路径')
 

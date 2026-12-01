@@ -75,3 +75,14 @@ python3 scripts/check_public.py --index --extra-terms ~/.config/agent-workstyle/
 只发布 `PUBLIC_FILES.json` 列明的通用资料、工具、合成测试与 CI。不得提交个人型号、订阅、用户名、本机绝对路径、聊天原话、工作记录、账号或秘密；真实私有档案和安装备份不入库。扫描仅辅助，仍需人工审查，见 [SECURITY.md](SECURITY.md)。
 
 遵循 [Agent Skills](https://agentskills.io) 的目录结构；结构参考 [Anthropic Skills](https://github.com/anthropics/skills) 与 [OpenAI Plugins](https://github.com/openai/plugins)，不复制第三方正文，不是厂商官方项目。原创内容使用 [MIT License](LICENSE)。
+
+
+## 通用流程、模板与检查器
+
+本仓库统一维护 [开发流程](references/workflow.md)、[检查分级与快速通道](references/checks.md)、[分层验证与止损](references/validation.md)、[记录约定](references/records.md)、[建项目](references/project-setup.md) 和 [规则演进](references/rule-evolution.md)。
+
+`templates/` 提供项目骨架、六份开发交付模板、两份需求蓝图模板；另有 [工程基线](guidance/engineering-baseline.md)、[资源库用法](library/README.md) 和 `tools/flow-check/`。使用环境以链接或薄入口引用通用正文，个人分工与组织资源自行私有维护；本包不含具体令牌。
+
+在项目根运行 `python3 <包目录>/tools/flow-check/flow_check.py --quick`；完整交付检查去掉 `--quick`。项目父目录与资源库根可用 `--projects-root` / `--library` 或 `FLOW_CHECK_PROJECTS_ROOT` / `AGENTS_LIBRARY` 指定，默认值见 project-setup.md。检查器仅做静态提示，不是自动门禁。
+
+开发验收运行 `python3 -m pytest -q tests/` 和 `python3 -m pytest -q tools/flow-check/`（需已有 pytest）。发布前更新 PUBLIC_FILES.json 与 SHA256SUMS；禁止暂存时用 `python3 scripts/check_public.py --extra-terms <仓库外私有词表>` 检查工作区清单，`--index` 仍只检查真实暂存内容。

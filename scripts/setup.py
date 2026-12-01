@@ -15,8 +15,20 @@ import uuid
 NAME = 'agent-workstyle'
 VERSION = '2.0.0'
 START, END = '[agent-workstyle:start]', '[agent-workstyle:end]'
-PAYLOAD = ('SKILL.md', 'agents/openai.yaml', 'references/workflow.md',
-           'references/records.md', 'scripts/setup.py', 'README.zh-CN.md', 'LICENSE')
+PAYLOAD = (
+    'SKILL.md', 'agents/openai.yaml', 'scripts/setup.py', 'README.zh-CN.md', 'LICENSE',
+    'references/workflow.md', 'references/checks.md', 'references/validation.md',
+    'references/records.md', 'references/project-setup.md', 'references/rule-evolution.md',
+    'references/routing.md', 'references/failover.md', 'references/clients.md',
+    'profiles/example.toml', 'guidance/engineering-baseline.md', 'library/README.md',
+    'templates/project/AGENTS.md', 'templates/project/CLAUDE.md',
+    'templates/dev-flow/任务书.md', 'templates/dev-flow/单元记录.md',
+    'templates/dev-flow/快速改动台账.md', 'templates/dev-flow/汇报.md',
+    'templates/dev-flow/状态看板.md', 'templates/dev-flow/缩写对照表.md',
+    'templates/blueprint/产品蓝图-固定结构.md', 'templates/blueprint/需求讨论-固定输出物.md',
+    'tools/flow-check/flow_check.py', 'tools/flow-check/quick_check.py',
+    'tools/flow-check/global-markers.txt',
+)
 SOURCE = Path(__file__).resolve().parents[1]
 
 
@@ -286,7 +298,8 @@ def install(home, apply=False):
 
 
 def prune_empty(skill):
-    for directory in (skill / 'scripts', skill / 'references', skill / 'agents', skill):
+    directories = {skill / parent for name in PAYLOAD for parent in Path(name).parents}
+    for directory in sorted(directories, key=lambda p: len(p.parts), reverse=True):
         if directory.is_dir() and not directory.is_symlink():
             try:
                 directory.rmdir()

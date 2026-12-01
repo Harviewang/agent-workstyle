@@ -48,9 +48,15 @@ class PublicReleaseTests(unittest.TestCase):
             guard.validate_release(contents)
 
     def test_private_paths_and_traversal_rejected(self):
-        for name in ['.codex/config.toml', '.dev-flow/task.md', '../outside', '/absolute', 'backups/original.toml']:
+        for name in ['.codex/config.toml', '.dev-flow/task.md', '../outside', '/absolute',
+                     'backups/original.toml', 'templates/a\\b.md', 'templates/a\nb.md',
+                     'templates/任务书?.md']:
             with self.assertRaises(ValueError):
                 guard.validate_names([name])
+
+    def test_named_unicode_templates_are_valid_release_files(self):
+        contents = release({'templates/dev-flow/任务书.md': '# 任务书\n'.encode()})
+        self.assertEqual(guard.validate_release(contents)['status'], 'passed')
 
     def test_sensitive_patterns_detected_without_echoing_values(self):
         samples = [
@@ -69,7 +75,14 @@ class PublicReleaseTests(unittest.TestCase):
         manifest = json.loads((ROOT / 'PUBLIC_FILES.json').read_text(encoding='utf-8'))
         self.assertEqual(manifest['version'], '2.0.0')
         for name in ['references/routing.md', 'references/failover.md',
-                     'references/clients.md', 'profiles/example.toml']:
+                     'references/clients.md', 'profiles/example.toml',
+                     'references/checks.md', 'references/validation.md',
+                     'references/project-setup.md', 'references/rule-evolution.md',
+                     'templates/project/AGENTS.md', 'templates/dev-flow/汇报.md',
+                     'templates/blueprint/需求讨论-固定输出物.md',
+                     'guidance/engineering-baseline.md', 'library/README.md',
+                     'tools/flow-check/flow_check.py', 'tools/flow-check/quick_check.py',
+                     'tools/flow-check/test_flow_check.py', 'tools/flow-check/test_quick_check.py']:
             self.assertIn(name, manifest['files'])
         self.assertIn('name: agent-workstyle', (ROOT / 'SKILL.md').read_text(encoding='utf-8'))
 
