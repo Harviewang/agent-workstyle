@@ -45,7 +45,7 @@
 
 先读取项目说明、完整要求、进度及有效授权；已有流程就沿用。普通问答直接回答，工程工作按 [workflow.md](references/workflow.md) 分级。正文解释结果与影响，技术依据放附录；同一已授权小步连续做完，新增范围和发布等独立权限继续确认。
 
-独立性：新会话（未参与产出）< 跨模型 < 跨厂。L0 用新会话；L1 优先跨厂，不可用时同厂新会话并记原因；L2 至少一名跨厂审查者。单厂 L0/L1 标“同厂回退”；L2 只能推进到“已修改、待审”，用户明确接受同厂结论才可完成。独立测试、代码审计、回归各用未参与对应产出的不同新会话，自检不代替独立结论。
+独立性：新会话（未参与产出）< 跨模型 < 跨厂。轻量不送审；标准做一次综合审查，优先跨厂，不可用时同厂新会话并记原因；高保障至少一名跨厂检查者，单厂时只能推进到“已修改、待审”，用户明确接受同厂结论才可完成。自检不代替独立结论。
 
 七种组合和能力档位见 [routing.md](references/routing.md)，切换信号与接替见 [failover.md](references/failover.md)。无档案时按探测到的 CLI 决定可用厂商；命令存在不证明鉴权或额度可用，未知就记未知。个人档案约定 `~/.config/agent-workstyle/profile.toml`，格式见 [example.toml](profiles/example.toml)。第一次使用时没有档案，Skill 会问你这台电脑有哪几家、各家怎么分档，生成草稿经你确认后只写在本机；档案属于个人数据，不入库、不上传、不写进日志或报告。
 
@@ -79,7 +79,7 @@ python3 scripts/check_public.py --index --extra-terms ~/.config/agent-workstyle/
 
 ## 通用流程、模板与检查器
 
-本仓库统一维护 [开发流程](references/workflow.md)、[检查分级与快速通道](references/checks.md)、[分层验证与止损](references/validation.md)、[记录约定](references/records.md)、[建项目](references/project-setup.md) 和 [规则演进](references/rule-evolution.md)。
+本仓库统一维护 [开发流程](references/workflow.md)、[记录约定](references/records.md)、[建项目](references/project-setup.md) 和 [规则演进](references/rule-evolution.md)。
 
 `templates/` 提供项目骨架、六份开发交付模板、两份需求蓝图模板；另有 [工程基线](guidance/engineering-baseline.md)、[资源库用法](library/README.md) 和 `tools/flow-check/`。使用环境以链接或薄入口引用通用正文，个人分工与组织资源自行私有维护；本包不含具体令牌。
 

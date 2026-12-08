@@ -23,7 +23,7 @@ PAYLOAD = (
     'profiles/example.toml', 'guidance/engineering-baseline.md', 'library/README.md',
     'templates/project/AGENTS.md', 'templates/project/CLAUDE.md',
     'templates/dev-flow/任务书.md', 'templates/dev-flow/单元记录.md',
-    'templates/dev-flow/快速改动台账.md', 'templates/dev-flow/汇报.md',
+    'templates/dev-flow/汇报.md',
     'templates/dev-flow/状态看板.md', 'templates/dev-flow/缩写对照表.md',
     'templates/blueprint/产品蓝图-固定结构.md', 'templates/blueprint/需求讨论-固定输出物.md',
     'tools/flow-check/flow_check.py', 'tools/flow-check/quick_check.py',

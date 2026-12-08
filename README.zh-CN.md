@@ -90,7 +90,7 @@ python3 scripts/setup.py uninstall --apply
 
 ## 通用流程、模板与检查器
 
-本仓库统一维护 [开发流程](references/workflow.md)、[检查分级与快速通道](references/checks.md)、[分层验证与止损](references/validation.md)、[记录约定](references/records.md)、[建项目](references/project-setup.md) 和 [规则演进](references/rule-evolution.md)。
+本仓库统一维护 [开发流程](references/workflow.md)、[记录约定](references/records.md)、[建项目](references/project-setup.md) 和 [规则演进](references/rule-evolution.md)。
 
 `templates/` 提供项目骨架、六份开发交付模板、两份需求蓝图模板；另有 [工程基线](guidance/engineering-baseline.md)、[资源库用法](library/README.md) 和 `tools/flow-check/`。使用环境以链接或薄入口引用通用正文，个人分工与组织资源自行私有维护；本包不含具体令牌。
 

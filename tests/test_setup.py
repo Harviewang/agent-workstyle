@@ -52,8 +52,7 @@ class PortableTests(unittest.TestCase):
             for target in re.findall(r'\]\(([^)]+)\)', document.read_text(encoding='utf-8')):
                 if '://' not in target and not target.startswith('#'):
                     self.assertTrue((document.parent / target.split('#')[0]).is_file(), (name, target))
-        for name in ('templates/dev-flow/任务书.md', 'templates/dev-flow/快速改动台账.md',
-                     'templates/blueprint/产品蓝图-固定结构.md',
+        for name in ('templates/dev-flow/任务书.md', 'templates/blueprint/产品蓝图-固定结构.md',
                      'guidance/engineering-baseline.md', 'library/README.md'):
             self.assertTrue((skill / name).is_file(), name)
         environment = dict(os.environ, PYTHONDONTWRITEBYTECODE='1')

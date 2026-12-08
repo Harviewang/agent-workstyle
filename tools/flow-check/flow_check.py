@@ -215,8 +215,8 @@ def check_units(root: Path, cfg: dict, res: Result) -> None:
             res.add("FAIL", "U2", f"单元 {name} 正文 {n} 行，超过 {cfg['unit_hard_lines']}；原始证据移到 evidence/")
         elif n > cfg["unit_soft_lines"]:
             res.add("WARN", "U2", f"单元 {name} 正文 {n} 行，超过建议 {cfg['unit_soft_lines']}")
-        if not re.search(r"级别[:：]\s*L[012]", text):
-            res.add("WARN", "U3", f"单元 {name} 未标检查级别 L0/L1/L2")
+        if not re.search(r"(?:级别|做法)[:：]\s*(?:L[012]|轻量|标准|高保障)", text):
+            res.add("WARN", "U3", f"单元 {name} 未标做法（轻量/标准/高保障）")
 
 
 def check_report(path: Path, cfg: dict, res: Result, root: Path | None = None) -> None:

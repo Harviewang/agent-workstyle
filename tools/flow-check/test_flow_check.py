@@ -127,6 +127,12 @@ def test_unit_checks(tmp_path):
     (u / "README.md").write_text(
         "# x\n级别：L0\n## 任务书\n## 用户确认\n## 独立检查\n## 交付状态\n", encoding="utf-8")
     assert not codes(fc.run(root, None, TODAY)) & {"U0", "U1", "U2", "U3"}
+    (u / "README.md").write_text(
+        "# x\n做法：标准\n## 任务书\n## 用户确认\n## 独立检查\n## 交付状态\n", encoding="utf-8")
+    assert "U3" not in codes(fc.run(root, None, TODAY))
+    (u / "README.md").write_text(
+        "# x\n做法：随便\n## 任务书\n## 用户确认\n## 独立检查\n## 交付状态\n", encoding="utf-8")
+    assert "U3" in codes(fc.run(root, None, TODAY), "WARN")
 
 
 def test_report_checks(tmp_path):
